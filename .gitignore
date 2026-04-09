@@ -1,0 +1,46 @@
+# Build
+bin/
+obj/
+
+# Logs
+*.log
+
+# User-specific
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# Rider
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Test results
+TestResults/
+
+# ASP.NET
+appsettings.Development.json
+
+# EF Migrations snapshot (opcional dependendo do uso)
+*.db
+
+# Node (caso use frontend depois)
+node_modules/
+
+# Coverage
+coverage/
+
+# Temp
+*.tmp
+*.temp
