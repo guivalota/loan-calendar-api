@@ -1,4 +1,4 @@
 public class InstallmentDateResponse
 {
-    public List<DateTime> Datas { get; set; } = new();
+    public List<DateOnly> Datas { get; set; } = new();
 }

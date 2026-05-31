@@ -1,29 +1,27 @@
+using System.Text.Json.Serialization;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// 🔹 Serviços
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(o =>
+        o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
-// 🔹 Injeção de dependência
 builder.Services.AddScoped<CalendarService>();
+builder.Services.AddScoped<LoanSimulationService>();
 
 var app = builder.Build();
 
-// 🔹 Middlewares
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "LoanCalendar API v1");
-    c.RoutePrefix = ""; // 🔥 Swagger abre direto na raiz
+    c.RoutePrefix = "";
 });
 
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
-// 🔹 Mapear controllers
 app.MapControllers();
 
 app.Run();
